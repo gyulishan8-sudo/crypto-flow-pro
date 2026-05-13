@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Flow Pro - Advanced Trading Education</title>
+    <style>
+        :root {
+            --primary-color: #2196F3;
+            --secondary-color: #4CAF50;
+            --accent-color: #FFD700;
+            --danger-color: #F44336;
+            --dark-color: #0f172a;
+            --light-color: #b2ebf2;
+            --background-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2d2d2d;
+            margin: 0;
+            padding: 20px;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(46, 125, 255, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(0, 200, 255, 0.2) 0%, transparent 20%),
+                var(--background-gradient);
+            background-size: 200% 200%;
+            animation: gradientFlow 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><polygon fill="%23FFD700" points="50,0 100,50 80,100 20,100 0,50"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><path fill="%234CAF50" d="M50 15 L85 50 L65 85 L35 85 L15 50 Z"/></svg>');
+            background-size: 100px 100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%234CAF50"></path><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="%234CAF50"></path><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%234CAF50"></path></svg>');
+            background-size: cover;
+            z-index: -1;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .setup-panel {
+            background: rgba(178, 235, 242, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .title-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .animal-icon {
+            width: 100px;
+            height: 100px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            transition: transform 0.3s;
+        }
+
+        .animal-icon:hover {
+            transform: rotate(10deg);
+        }
+
+        .game-container {
+            display: none;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-top: 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        input, button, select {
+            padding: 14px 18px;
+            margin: 10px;
+            border-radius: 8px;
+            border: 1px solid #81d4fa;
+            background: white;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn-accent {
+            background: var(--accent-color);
+            color: #333;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+        }
+
+        .crypto-cell {
+            padding: 20px;
+            border: 2px solid #81d4fa;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crypto-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .crypto-cell:hover::before {
+            left: 100%;
+        }
+
+        .crypto-cell:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            background: white;
+            border-color: var(--primary-color);
+        }
+
+        #chart-container {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            width: 100%;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        canvas {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #b2ebf2;
+            width: 100%;
+            height: auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e1f5fe;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            z-index: 5;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease-out;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .correct { 
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .wrong { 
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .level-handle {
+            position: absolute;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            cursor: ns-resize;
+            pointer-events: auto;
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.5);
+            transition: transform 0.2s;
+        }
+
+        .level-handle:hover {
+            transform: scale(1.2);
+        }
+
+        .level-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            border-top: 2px dashed var(--accent-color);
+        }
+
+        .players-panel {
+            background: rgba(178, 235, 242, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease-out;
+            height: fit-content;
+        }
+
+        .price-axis {
+            position: absolute;
+            right: -70px;
+            top: 0;
+            height: 300px;
+            width: 60px;
+            color: #00796b;
+            font-size: 14px;
+        }
+
+        .btn-clear {
+            background: var(--danger-color);
+        }
+
+        #exit-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--danger-color);
+            padding: 10px 18px;
+            z-index: 1000;
+            border-radius: 50px;
+            width: auto;
+            box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3);
+        }
+
+        #end-screen {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            text-align: center;
+            z-index: 1000;
+            width: 90%;
+            max-width: 600px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .progress-container {
+            width: 100%;
+            margin: 20px auto;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), #8BC34A);
+            width: 0%;
+            transition: width 0.5s;
+            border-radius: 10px;
+        }
+
+        .language-dropdown {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .language-dropdown select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #81d4fa;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+            color: black;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: auto;
+        }
+
+        .language-dropdown select:hover {
+            opacity: 0.9;
+        }
+
+        .theory-panel {
+            background: rgba(178, 235, 242, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 100%;
+            margin: 20px auto;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .theory-panel h2 {
+            text-align: center;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+        }
+
+        .theory-panel h3 {
+            margin-top: 20px;
+            color: #1e3a8a;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        .theory-panel p {
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .btn-theory {
+            background: var(--accent-color);
+            color: black;
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 15px auto;
+            display: block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-theory:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+        }
+
+        .pattern-container {
+            margin: 20px 0;
+            text-align: center;
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .pattern-container canvas {
+            margin: 15px auto;
+            display: block;
+            width: 100%;
+            height: auto;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .density-indicator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 10;
+            max-width: 250px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .density-bar {
+            height: 8px;
+            background: linear-gradient(to right, #F44336, #FFC107, #4CAF50);
+            margin-top: 8px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .density-marker {
+            position: absolute;
+            top: -4px;
+            width: 3px;
+            height: 16px;
+            background: black;
+            transform: translateX(-50%);
+        }
+
+        .dev-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: right;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            backdrop-filter: blur(5px);
+        }
+
+        .dev-info p {
+            margin: 5px 0;
+        }
+
+        /* Новые стили для улучшенной версии */
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .player-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .player-card.active {
+            border-left: 4px solid var(--secondary-color);
+            background: #e8f5e9;
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .player-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .player-stats {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .achievements-panel {
+            background: rgba(178, 235, 242, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 100%;
+            margin: 20px auto;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .achievement-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .achievement-card.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+        
+        .achievement-card.unlocked {
+            border: 2px solid var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .achievement-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .news-ticker {
+            background: rgba(33, 150, 243, 0.1);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            grid-column: 1 / -1;
+        }
+        
+        .news-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .difficulty-btn {
+            padding: 12px 25px;
+            border-radius: 20px;
+            background: #e0e0e0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .difficulty-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .trading-tips {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .tip-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+        }
+        
+        .tip-icon {
+            margin-right: 12px;
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+        
+        .btn-achievements {
+            background: #9C27B0;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px auto;
+            display: block;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .btn-achievements:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Стили для образовательного модуля */
+        .education-panel {
+            background: rgba(178, 235, 242, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 100%;
+            margin: 20px auto;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .education-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary-color);
+            flex-wrap: wrap;
+        }
+
+        .education-tab {
+            padding: 14px 28px;
+            background: #e3f2fd;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .education-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .education-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .education-content.active {
+            display: block;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .quiz-container {
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #e0e0e0;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: #e3f2fd;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--secondary-color);
+            background: #e8f5e9;
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--danger-color);
+            background: #ffebee;
+        }
+
+        .scam-simulation {
+            background: #fff3e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px dashed #ff9800;
+        }
+
+        .simulation-message {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        .message-email {
+            border-left: 4px solid #ff9800;
+        }
+
+        .message-sms {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .message-social {
+            border-left: 4px solid #e91e63;
+        }
+
+        .simulation-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-simulation {
+            padding: 14px 25px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-trust {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-distrust {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-ignore {
+            background: #ff9800;
+            color: white;
+        }
+
+        .simulation-feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback-correct {
+            background: #e8f5e9;
+            border: 1px solid var(--secondary-color);
+            color: #2e7d32;
+        }
+
+        .feedback-incorrect {
+            background: #ffebee;
+            border: 1px solid var(--danger-color);
+            color: #c62828;
+        }
+
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .progress-step.active {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .progress-tracker::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+
+        .crypto-basics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .crypto-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .crypto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+
+        .crypto-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .security-tips {
+            background: #fff3e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+        }
+
+        .tip-icon {
+            margin-right: 15px;
+            color: #ff9800;
+            font-size: 24px;
+        }
+
+        .btn-education {
+            background: #9C27B0;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 15px auto;
+            display: block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-education:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+        }
+
+        .certificate-container {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .certificate {
+            background: white;
+            border: 15px solid var(--accent-color);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 25px auto;
+            max-width: 800px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .certificate h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .certificate h3 {
+            color: #7f8c8d;
+            margin-bottom: 35px;
+        }
+
+        .certificate-name {
+            font-size: 32px;
+            color: #2c3e50;
+            margin: 25px 0;
+            padding: 15px;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Компьютерные улучшения */
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .keyboard-shortcuts {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 100;
+            max-width: 300px;
+            backdrop-filter: blur(5px);
+            display: none;
+        }
+
+        .keyboard-shortcuts h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .shortcut-key {
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        #toggle-shortcuts {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 101;
+            backdrop-filter: blur(5px);
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prediction-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .prediction-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            width: auto;
+            min-width: 120px;
+        }
+
+        .btn-long {
+            background: var(--secondary-color);
+        }
+
+        .btn-short {
+            background: var(--danger-color);
+        }
+
+        @media (max-width: 1200px) {
+            .game-container {
+                grid-template-columns: 1fr;
+                max-width: 900px;
+            }
+            
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .setup-panel {
+                padding: 20px;
+            }
+            .title-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .animal-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .game-container {
+                grid-template-columns: 1fr;
+            }
+            .game-board {
+                grid-template-columns: 1fr;
+            }
+            .crypto-cell {
+                padding: 12px;
+            }
+            #chart-container {
+                padding: 15px;
+            }
+            #exit-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+            }
+            .theory-panel {
+                padding: 20px;
+            }
+            .btn-theory {
+                padding: 10px 20px;
+            }
+            .dev-info {
+                font-size: 12px;
+                bottom: 10px;
+                right: 10px;
+            }
+            .density-indicator {
+                font-size: 12px;
+                padding: 8px 12px;
+                max-width: 150px;
+            }
+            #result {
+                margin-top: 40px;
+                font-size: 14px;
+            }
+            
+            .education-tabs {
+                flex-direction: column;
+            }
+            
+            .education-tab {
+                margin-bottom: 5px;
+                border-radius: 8px;
+            }
+            
+            .simulation-actions {
+                flex-direction: column;
+            }
+            
+            .crypto-basics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+            }
+            
+            .achievement-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .keyboard-shortcuts, #toggle-shortcuts {
+                display: none !important;
+            }
+            
+            .prediction-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-stats {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-dropdown">
+        <select onchange="changeLanguage(this.value)">
+            <option value="en">🌐 English</option>
+            <option value="ru">🌐 Русский</option>
+            <option value="zh">🌐 中文</option>
+        </select>
+    </div>
+
+    <button id="exit-btn" onclick="exitGame()">Exit</button>
+
+    <div class="setup-panel">
+        <div class="title-container">
+            <svg class="animal-icon" viewBox="0 0 100 100">
+                <path fill="#4CAF50" d="M50 15 L85 50 L65 85 L35 85 L15 50 Z"/>
+                <circle cx="40" cy="40" r="5" fill="#fff"/>
+                <circle cx="60" cy="40" r="5" fill="#fff"/>
+            </svg>
+            <h1 data-i18n="title">Crypto Flow Pro</h1>
+            <svg class="animal-icon" viewBox="0 0 100 100">
+                <path fill="#F44336" d="M50 85 L15 50 L35 15 L65 15 L85 50 Z"/>
+                <circle cx="40" cy="60" r="5" fill="#fff"/>
+                <circle cx="60" cy="60" r="5" fill="#fff"/>
+            </svg>
+        </div>
+        
+        <div class="difficulty-selector">
+            <button class="difficulty-btn active" onclick="setDifficulty('beginner')" data-i18n="beginner">Beginner</button>
+            <button class="difficulty-btn" onclick="setDifficulty('intermediate')" data-i18n="intermediate">Intermediate</button>
+            <button class="difficulty-btn" onclick="setDifficulty('expert')" data-i18n="expert">Expert</button>
+        </div>
+        
+        <label data-i18n="playersCount">Number of players (2-4):</label>
+        <input type="number" id="playersCount" min="2" max="4" value="2">
+        <div id="namesInputs"></div>
+        
+        <div class="trading-tips">
+            <h3 data-i18n="quickTradingTips">Quick Trading Tips:</h3>
+            <div class="tip-item">
+                <div class="tip-icon">💡</div>
+                <div data-i18n="tip1">Look for consistent higher highs and higher lows in an uptrend</div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-icon">💡</div>
+                <div data-i18n="tip2">Pay attention to support and resistance levels</div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-icon">💡</div>
+                <div data-i18n="tip3">Consider trend density when making predictions</div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-icon">⌨️</div>
+                <div data-i18n="tip4">Use L/S keys for quick predictions, Space to add levels</div>
+            </div>
+        </div>
+        
+        <button onclick="startGame()" data-i18n="startGame">Start Game</button>
+    </div>
+
+    <div class="game-container">
+        <div class="players-panel">
+            <h3 data-i18n="players">Players</h3>
+            
+            <div class="game-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalMoves">0</div>
+                    <div class="stat-label" data-i18n="totalMoves">Total Moves</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="currentRound">1</div>
+                    <div class="stat-label" data-i18n="currentRound">Current Round</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="timeLeft">60</div>
+                    <div class="stat-label" data-i18n="secondsLeft">Seconds Left</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+            </div>
+            
+            <div id="playersList"></div>
+        </div>
+        
+        <div class="news-ticker">
+            <div class="news-content" id="newsTickerContent">
+                <!-- News content will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="game-board" id="gameBoard"></div>
+    </div>
+
+    <div id="chart-container" style="display: none;">
+        <canvas id="chart" width="800" height="400"></canvas>
+        <div id="price-axis" class="price-axis"></div>
+        <div id="overlay"></div>
+        
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; justify-content: center;">
+            <button onclick="addPriceLevel()" data-i18n="addLevel">Add Level</button>
+            <button class="btn-clear" onclick="clearLevels()" data-i18n="clearLevels">Clear Levels</button>
+            <button class="btn-secondary" onclick="addMovingAverage()" data-i18n="addMA">Add MA</button>
+        </div>
+        
+        <div class="prediction-buttons">
+            <button class="prediction-btn btn-long" onclick="makePrediction('long')" data-i18n="long">LONG (L)</button>
+            <button class="prediction-btn btn-short" onclick="makePrediction('short')" data-i18n="short">SHORT (S)</button>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <div id="end-screen">
+        <h2 data-i18n="gameOver">Game Over! 🎉</h2>
+        <div id="winner-text"></div>
+        <div id="achievements-unlocked" style="margin: 20px 0;"></div>
+        <button onclick="location.reload()" style="margin-top: 20px;" data-i18n="newGame">New Game</button>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
+        <button class="btn-theory" onclick="toggleTheory()" data-i18n="showTheory">Show Theory</button>
+        <button class="btn-education" onclick="toggleEducation()" data-i18n="cryptoEducation">Crypto Education</button>
+        <button class="btn-achievements" onclick="toggleAchievements()" data-i18n="myAchievements">My Achievements</button>
+    </div>
+
+    <div class="theory-panel">
+        <h2 data-i18n="theoryTitle">Theory: Trend Rules</h2>
+        <p data-i18n="theoryIntro">Trend patterns are graphical models that form on price charts. Here are some basic patterns:</p>
+
+        <div class="pattern-container">
+            <h3 data-i18n="uptrend">1. Uptrend</h3>
+            <p data-i18n="uptrendDesc">Characterized by a sequence of higher highs and lows. The price moves upward.</p>
+            <canvas id="uptrendChart" width="600" height="300"></canvas>
+        </div>
+
+        <div class="pattern-container">
+            <h3 data-i18n="downtrend">2. Downtrend</h3>
+            <p data-i18n="downtrendDesc">Characterized by a sequence of lower highs and lows. The price moves downward.</p>
+            <canvas id="downtrendChart" width="600" height="300"></canvas>
+        </div>
+
+        <div class="pattern-container">
+            <h3 data-i18n="flag">3. Flag</h3>
+            <p data-i18n="flagDesc">A continuation pattern that forms after a strong price movement. The price moves in the direction of the initial trend.</p>
+            <canvas id="flagChart" width="600" height="300"></canvas>
+        </div>
+
+        <div class="pattern-container">
+            <h3 data-i18n="headAndShoulders">4. Head and Shoulders</h3>
+            <p data-i18n="headAndShouldersDesc">A reversal pattern that signals a possible trend change. The price reverses downward.</p>
+            <canvas id="headAndShouldersChart" width="600" height="300"></canvas>
+        </div>
+
+        <div class="pattern-container">
+            <h3 data-i18n="doubleTop">5. Double Top</h3>
+            <p data-i18n="doubleTopDesc">A reversal pattern that forms when the price reaches a resistance level twice. The price reverses downward.</p>
+            <canvas id="doubleTopChart" width="600" height="300"></canvas>
+        </div>
+
+        <div class="pattern-container">
+            <h3 data-i18n="doubleBottom">6. Double Bottom</h3>
+            <p data-i18n="doubleBottomDesc">A reversal pattern that forms when the price reaches a support level twice. The price reverses upward.</p>
+            <canvas id="doubleBottomChart" width="600" height="300"></canvas>
+        </div>
+    </div>
+
+    <div class="achievements-panel">
+        <h2 data-i18n="myAchievements">My Achievements</h2>
+        <p data-i18n="achievementsDesc">Complete challenges to unlock achievements and improve your trading skills!</p>
+        
+        <div class="achievement-grid" id="achievementsGrid">
+            <!-- Achievements will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <div class="education-panel">
+        <div class="education-tabs">
+            <button class="education-tab active" onclick="switchEducationTab('basics')" data-i18n="cryptoBasics">Crypto Basics</button>
+            <button class="education-tab" onclick="switchEducationTab('security')" data-i18n="security">Security</button>
+            <button class="education-tab" onclick="switchEducationTab('scams')" data-i18n="scamRecognition">Scam Recognition</button>
+            <button class="education-tab" onclick="switchEducationTab('quiz')" data-i18n="knowledgeTest">Knowledge Test</button>
+        </div>
+
+        <div id="basics-tab" class="education-content active">
+            <h2 data-i18n="understandingCryptocurrencies">Understanding Cryptocurrencies</h2>
+            
+            <div class="lesson-card">
+                <h3 data-i18n="whatIsCryptocurrency">What is Cryptocurrency?</h3>
+                <p data-i18n="cryptoDefinition">Cryptocurrency is a digital or virtual form of currency that uses cryptography for security. Unlike traditional currencies, it operates on decentralized systems called blockchains.</p>
+                <p data-i18n="keyCharacteristics">Key characteristics:</p>
+                <ul>
+                    <li data-i18n="decentralization"><strong>Decentralization:</strong> No central authority controls it</li>
+                    <li data-i18n="transparency"><strong>Transparency:</strong> All transactions are recorded on a public ledger</li>
+                    <li data-i18n="security"><strong>Security:</strong> Cryptographic techniques protect transactions</li>
+                    <li data-i18n="limitedSupply"><strong>Limited Supply:</strong> Most cryptocurrencies have a maximum supply</li>
+                </ul>
+            </div>
+
+            <div class="crypto-basics-grid">
+                <div class="crypto-card">
+                    <div class="crypto-icon">₿</div>
+                    <h3 data-i18n="bitcoin">Bitcoin (BTC)</h3>
+                    <p data-i18n="bitcoinDesc">The first cryptocurrency, created in 2009. Often called "digital gold."</p>
+                </div>
+                <div class="crypto-card">
+                    <div class="crypto-icon">⟠</div>
+                    <h3 data-i18n="ethereum">Ethereum (ETH)</h3>
+                    <p data-i18n="ethereumDesc">A platform for smart contracts and decentralized applications.</p>
+                </div>
+                <div class="crypto-card">
+                    <div class="crypto-icon">◈</div>
+                    <h3 data-i18n="altcoins">Altcoins</h3>
+                    <p data-i18n="altcoinsDesc">Alternative cryptocurrencies beyond Bitcoin (Litecoin, Cardano, etc.)</p>
+                </div>
+                <div class="crypto-card">
+                    <div class="crypto-icon">💎</div>
+                    <h3 data-i18n="stablecoins">Stablecoins</h3>
+                    <p data-i18n="stablecoinsDesc">Cryptocurrencies pegged to stable assets like the US dollar.</p>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h3 data-i18n="howBlockchainWorks">How Blockchain Works</h3>
+                <p data-i18n="blockchainDefinition">Blockchain is a distributed database that maintains a continuously growing list of records called blocks.</p>
+                <p data-i18n="blockContains">Each block contains:</p>
+                <ul>
+                    <li data-i18n="transactionData">Transaction data</li>
+                    <li data-i18n="timestamp">A timestamp</li>
+                    <li data-i18n="cryptographicHash">A cryptographic hash of the previous block</li>
+                </ul>
+                <p data-i18n="blockchainSecurity">This creates a chain where altering any block would require altering all subsequent blocks, making the system extremely secure.</p>
+            </div>
+        </div>
+
+        <div id="security-tab" class="education-content">
+            <h2 data-i18n="cryptoSecurityEssentials">Crypto Security Essentials</h2>
+            
+            <div class="security-tips">
+                <h3 data-i18n="protectingYourInvestments">Protecting Your Investments</h3>
+                
+                <div class="tip-item">
+                    <div class="tip-icon">🔐</div>
+                    <div>
+                        <h4 data-i18n="useHardwareWallets">Use Hardware Wallets</h4>
+                        <p data-i18n="hardwareWalletsDesc">Store large amounts in offline hardware wallets rather than exchanges.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <div class="tip-icon">🔑</div>
+                    <div>
+                        <h4 data-i18n="securePrivateKeys">Secure Your Private Keys</h4>
+                        <p data-i18n="privateKeysDesc">Never share your private keys. Store them securely offline.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <div class="tip-icon">✅</div>
+                    <div>
+                        <h4 data-i18n="enable2FA">Enable Two-Factor Authentication</h4>
+                        <p data-i18n="enable2FADesc">Always use 2FA on all your crypto accounts.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <div class="tip-icon">🌐</div>
+                    <div>
+                        <h4 data-i18n="verifyURLs">Verify Website URLs</h4>
+                        <p data-i18n="verifyURLsDesc">Always check that you're on the legitimate website, not a phishing copy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h3 data-i18n="typesOfWallets">Types of Wallets</h3>
+                
+                <h4 data-i18n="hotWallets">Hot Wallets (Connected to Internet)</h4>
+                <ul>
+                    <li data-i18n="exchangeWallets"><strong>Exchange Wallets:</strong> Convenient but controlled by exchanges</li>
+                    <li data-i18n="softwareWallets"><strong>Software Wallets:</strong> Apps on your devices</li>
+                    <li data-i18n="webWallets"><strong>Web Wallets:</strong> Accessible through browsers</li>
+                </ul>
+                
+                <h4 data-i18n="coldWallets">Cold Wallets (Offline)</h4>
+                <ul>
+                    <li data-i18n="hardwareWalletsList"><strong>Hardware Wallets:</strong> Physical devices (Ledger, Trezor)</li>
+                    <li data-i18n="paperWallets"><strong>Paper Wallets:</strong> Printed private keys</li>
+                </ul>
+                
+                <p data-i18n="walletRule"><strong>Rule of thumb:</strong> Only keep small amounts in hot wallets for daily use. Store the majority in cold storage.</p>
+            </div>
+        </div>
+
+        <div id="scams-tab" class="education-content">
+            <h2 data-i18n="recognizingCryptoScams">Recognizing Crypto Scams</h2>
+            
+            <div class="lesson-card">
+                <h3 data-i18n="commonScamTypes">Common Scam Types</h3>
+                
+                <h4 data-i18n="phishingScams">Phishing Scams</h4>
+                <p data-i18n="phishingScamsDesc">Fake emails, websites, or messages pretending to be legitimate services to steal your credentials.</p>
+                
+                <h4 data-i18n="fakeExchanges">Fake Exchanges</h4>
+                <p data-i18n="fakeExchangesDesc">Fraudulent platforms that look like real exchanges but steal your deposits.</p>
+                
+                <h4 data-i18n="ponziSchemes">Ponzi Schemes</h4>
+                <p data-i18n="ponziSchemesDesc">Investment programs that promise high returns but pay early investors with money from new investors.</p>
+                
+                <h4 data-i18n="fakeICOs">Fake ICOs</h4>
+                <p data-i18n="fakeICOsDesc">Non-existent projects collecting funds for tokens that will never be delivered.</p>
+                
+                <h4 data-i18n="impersonationScams">Impersonation Scams</h4>
+                <p data-i18n="impersonationScamsDesc">Scammers pretending to be celebrities, influencers, or exchange support.</p>
+            </div>
+
+            <div class="scam-simulation">
+                <h3 data-i18n="scamRecognitionTest">Scam Recognition Test</h3>
+                <p data-i18n="scamTestInstructions">Read each message and decide if it's legitimate or a scam:</p>
+                
+                <div id="simulation-container">
+                    <!-- Simulations will be added dynamically -->
+                </div>
+                
+                <div class="progress-tracker" id="scam-progress">
+                    <!-- Progress will be added dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-tab" class="education-content">
+            <h2 data-i18n="cryptoKnowledgeTest">Crypto Knowledge Test</h2>
+            <p data-i18n="quizInstructions">Test your understanding of cryptocurrency concepts and security practices.</p>
+            
+            <div class="progress-tracker" id="quiz-progress">
+                <!-- Progress will be added dynamically -->
+            </div>
+            
+            <div id="quiz-container">
+                <!-- Questions will be added dynamically -->
+            </div>
+            
+            <div class="certificate-container" id="certificate-section">
+                <div class="certificate">
+                    <h2 data-i18n="cryptoSafetyCertificate">Crypto Safety Certificate</h2>
+                    <h3 data-i18n="thisCertifies">This certifies that</h3>
+                    <div class="certificate-name" id="certificate-name">Student Name</div>
+                    <h3 data-i18n="completedCourse">has successfully completed the Crypto Safety Education Course</h3>
+                    <p data-i18n="date">Date: <span id="certificate-date"></span></p>
+                    <p data-i18n="score">Score: <span id="certificate-score"></span></p>
+                </div>
+                <button onclick="printCertificate()" data-i18n="printCertificate">Print Certificate</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="toggle-shortcuts" onclick="toggleShortcuts()">⌨️</button>
+    
+    <div class="keyboard-shortcuts">
+        <h3>Keyboard Shortcuts</h3>
+        <div class="shortcut-item">
+            <span>Long Prediction</span>
+            <span class="shortcut-key">L</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Short Prediction</span>
+            <span class="shortcut-key">S</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Add Price Level</span>
+            <span class="shortcut-key">Space</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Next Player</span>
+            <span class="shortcut-key">→</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Previous Player</span>
+            <span class="shortcut-key">←</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Toggle Theory</span>
+            <span class="shortcut-key">T</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Toggle Education</span>
+            <span class="shortcut-key">E</span>
+        </div>
+        <div class="shortcut-item">
+            <span>Toggle Achievements</span>
+            <span class="shortcut-key">A</span>
+        </div>
+    </div>
+
+    <div class="dev-info">
+        <p data-i18n="developedBy">Developed by: Dao (Mustafaeva) Gyulishan Sh.</p>
+        <p>© October 2024</p>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/audio/2023/10/12/audio_0a9a1b7d98.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="correct-sound">
+        <source src="https://cdn.pixabay.com/audio/2021/08/04/audio_8b63a672d4.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrong-sound">
+        <source src="https://cdn.pixabay.com/audio/2022/03/13/audio_9f0a727f0f.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="achievement-sound">
+        <source src="https://cdn.pixabay.com/audio/2022/01/18/audio_39b6bf2f2c.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Game state variables
+        let currentLanguage = 'en';
+        let players = [];
+        let currentPlayerIndex = 0;
+        let currentChart = null;
+        let dragging = null;
+        let totalMoves = 0;
+        let gameActive = true;
+        let gameDifficulty = 'beginner';
+        let timerInterval;
+        let timeLeft = 60;
+        let currentRound = 1;
+        const MAX_MOVES_PER_PLAYER = 10;
+        const canvas = document.getElementById('chart');
+        const overlay = document.getElementById('overlay');
+        
+        // Achievements system
+        let achievements = [
+            { id: 'first_win', name: 'First Victory', description: 'Win your first game', icon: '🏆', unlocked: false },
+            { id: 'perfect_round', name: 'Perfect Round', description: 'Make 5 correct predictions in a row', icon: '⭐', unlocked: false },
+            { id: 'trend_master', name: 'Trend Master', description: 'Correctly predict 10 trends in a single game', icon: '📈', unlocked: false },
+            { id: 'quick_learner', name: 'Quick Learner', description: 'Complete the education module', icon: '🎓', unlocked: false },
+            { id: 'scam_buster', name: 'Scam Buster', description: 'Correctly identify all scam attempts', icon: '🛡️', unlocked: false },
+            { id: 'crypto_expert', name: 'Crypto Expert', description: 'Score 100% on the knowledge test', icon: '💎', unlocked: false },
+            { id: 'risk_taker', name: 'Risk Taker', description: 'Play a game on expert difficulty', icon: '🎯', unlocked: false },
+            { id: 'high_roller', name: 'High Roller', description: 'Accumulate over $50,000 in balance', icon: '💰', unlocked: false }
+        ];
+
+        // Education state
+        let educationState = {
+            currentTab: 'basics',
+            currentScamTest: 0,
+            currentQuizQuestion: 0,
+            quizScore: 0
+        };
+
+        // Complete translations object with all text elements
+        const translations = {
+            en: {
+                title: "Crypto Flow Pro",
+                playersCount: "Number of players (2-4):",
+                startGame: "Start Game",
+                beginner: "Beginner",
+                intermediate: "Intermediate",
+                expert: "Expert",
+                players: "Players",
+                makePrediction: "Make Prediction",
+                addLevel: "Add Level",
+                clearLevels: "Clear Levels",
+                addMA: "Add MA",
+                exit: "Exit",
+                gameOver: "Game Over! 🎉",
+                newGame: "New Game",
+                winner: "🏆 Winner:",
+                finalBalance: "Final Balance:",
+                totalProfit: "Total Profit:",
+                correct: "✅ Correct! Trend:",
+                wrong: "❌ Wrong! Correct answer:",
+                initialPrice: "Initial Price:",
+                finalPrice: "Final Price:",
+                change: "Change:",
+                theory: "Theory",
+                showTheory: "Show Theory",
+                hideTheory: "Hide Theory",
+                cryptoEducation: "Crypto Education",
+                myAchievements: "My Achievements",
+                achievementsDesc: "Complete challenges to unlock achievements and improve your trading skills!",
+                quickTradingTips: "Quick Trading Tips:",
+                tip1: "Look for consistent higher highs and higher lows in an uptrend",
+                tip2: "Pay attention to support and resistance levels",
+                tip3: "Consider trend density when making predictions",
+                tip4: "Use L/S keys for quick predictions, Space to add levels",
+                theoryTitle: "Theory: Trend Rules",
+                theoryIntro: "Trend patterns are graphical models that form on price charts. Here are some basic patterns:",
+                uptrend: "Uptrend",
+                uptrendDesc: "Characterized by a sequence of higher highs and lows. The price moves upward.",
+                downtrend: "Downtrend",
+                downtrendDesc: "Characterized by a sequence of lower highs and lows. The price moves downward.",
+                flag: "Flag",
+                flagDesc: "A continuation pattern that forms after a strong price movement. The price moves in the direction of the initial trend.",
+                headAndShoulders: "Head and Shoulders",
+                headAndShouldersDesc: "A reversal pattern that signals a possible trend change. The price reverses downward.",
+                doubleTop: "Double Top",
+                doubleTopDesc: "A reversal pattern that forms when the price reaches a resistance level twice. The price reverses downward.",
+                doubleBottom: "Double Bottom",
+                doubleBottomDesc: "A reversal pattern that forms when the price reaches a support level twice. The price reverses upward.",
+                totalMoves: "Total Moves",
+                currentRound: "Current Round",
+                secondsLeft: "Seconds Left",
+                cryptoBasics: "Crypto Basics",
+                security: "Security",
+                scamRecognition: "Scam Recognition",
+                knowledgeTest: "Knowledge Test",
+                understandingCryptocurrencies: "Understanding Cryptocurrencies",
+                whatIsCryptocurrency: "What is Cryptocurrency?",
+                cryptoDefinition: "Cryptocurrency is a digital or virtual form of currency that uses cryptography for security. Unlike traditional currencies, it operates on decentralized systems called blockchains.",
+                keyCharacteristics: "Key characteristics:",
+                decentralization: "Decentralization: No central authority controls it",
+                transparency: "Transparency: All transactions are recorded on a public ledger",
+                security: "Security: Cryptographic techniques protect transactions",
+                limitedSupply: "Limited Supply: Most cryptocurrencies have a maximum supply",
+                bitcoin: "Bitcoin (BTC)",
+                bitcoinDesc: "The first cryptocurrency, created in 2009. Often called 'digital gold'.",
+                ethereum: "Ethereum (ETH)",
+                ethereumDesc: "A platform for smart contracts and decentralized applications.",
+                altcoins: "Altcoins",
+                altcoinsDesc: "Alternative cryptocurrencies beyond Bitcoin (Litecoin, Cardano, etc.)",
+                stablecoins: "Stablecoins",
+                stablecoinsDesc: "Cryptocurrencies pegged to stable assets like the US dollar.",
+                howBlockchainWorks: "How Blockchain Works",
+                blockchainDefinition: "Blockchain is a distributed database that maintains a continuously growing list of records called blocks.",
+                blockContains: "Each block contains:",
+                transactionData: "Transaction data",
+                timestamp: "A timestamp",
+                cryptographicHash: "A cryptographic hash of the previous block",
+                blockchainSecurity: "This creates a chain where altering any block would require altering all subsequent blocks, making the system extremely secure.",
+                cryptoSecurityEssentials: "Crypto Security Essentials",
+                protectingYourInvestments: "Protecting Your Investments",
+                useHardwareWallets: "Use Hardware Wallets",
+                hardwareWalletsDesc: "Store large amounts in offline hardware wallets rather than exchanges.",
+                securePrivateKeys: "Secure Your Private Keys",
+                privateKeysDesc: "Never share your private keys. Store them securely offline.",
+                enable2FA: "Enable Two-Factor Authentication",
+                enable2FADesc: "Always use 2FA on all your crypto accounts.",
+                verifyURLs: "Verify Website URLs",
+                verifyURLsDesc: "Always check that you're on the legitimate website, not a phishing copy.",
+                typesOfWallets: "Types of Wallets",
+                hotWallets: "Hot Wallets (Connected to Internet)",
+                exchangeWallets: "Exchange Wallets: Convenient but controlled by exchanges",
+                softwareWallets: "Software Wallets: Apps on your devices",
+                webWallets: "Web Wallets: Accessible through browsers",
+                coldWallets: "Cold Wallets (Offline)",
+                hardwareWalletsList: "Hardware Wallets: Physical devices (Ledger, Trezor)",
+                paperWallets: "Paper Wallets: Printed private keys",
+                walletRule: "Rule of thumb: Only keep small amounts in hot wallets for daily use. Store the majority in cold storage.",
+                recognizingCryptoScams: "Recognizing Crypto Scams",
+                commonScamTypes: "Common Scam Types",
+                phishingScams: "Phishing Scams",
+                phishingScamsDesc: "Fake emails, websites, or messages pretending to be legitimate services to steal your credentials.",
+                fakeExchanges: "Fake Exchanges",
+                fakeExchangesDesc: "Fraudulent platforms that look like real exchanges but steal your deposits.",
+                ponziSchemes: "Ponzi Schemes",
+                ponziSchemesDesc: "Investment programs that promise high returns but pay early investors with money from new investors.",
+                fakeICOs: "Fake ICOs",
+                fakeICOsDesc: "Non-existent projects collecting funds for tokens that will never be delivered.",
+                impersonationScams: "Impersonation Scams",
+                impersonationScamsDesc: "Scammers pretending to be celebrities, influencers, or exchange support.",
+                scamRecognitionTest: "Scam Recognition Test",
+                scamTestInstructions: "Read each message and decide if it's legitimate or a scam:",
+                cryptoKnowledgeTest: "Crypto Knowledge Test",
+                quizInstructions: "Test your understanding of cryptocurrency concepts and security practices.",
+                cryptoSafetyCertificate: "Crypto Safety Certificate",
+                thisCertifies: "This certifies that",
+                completedCourse: "has successfully completed the Crypto Safety Education Course",
+                date: "Date:",
+                score: "Score:",
+                printCertificate: "Print Certificate",
+                developedBy: "Developed by: Dao (Mustafaeva) Gyulishan Sh.",
+                explanationTitle: "Explanation",
+                patternAnalysis: "Pattern and Level Analysis",
+                density: {
+                    low: "Low density (sideways)",
+                    mediumUp: "Medium density (upward)",
+                    mediumDown: "Medium density (downward)",
+                    highUp: "High density (strong upward)",
+                    highDown: "High density (strong downward)"
+                },
+                confirmExit: "Are you sure you want to exit?",
+                invalidPrediction: "Invalid input! Valid options:\nLong, L\nShort, S",
+                explanation: {
+                    longTrend: "The price is moving upward, indicating an uptrend. This may be due to increased demand for the asset or positive news stimulating buying.",
+                    shortTrend: "The price is moving downward, indicating a downtrend. This may be due to decreased demand for the asset or negative news stimulating selling.",
+                    uptrendPattern: "The recent candles show an uptrend with a sequence of higher lows and highs.",
+                    downtrendPattern: "The recent candles show a downtrend with a sequence of lower lows and highs.",
+                    resistanceBreak: "A resistance level was broken, confirming the strength of the uptrend.",
+                    supportBreak: "A support level was broken, confirming the strength of the downtrend.",
+                    flagPattern: "A 'Flag' pattern is observed on the chart, which usually indicates a continuation of the current trend."
+                },
+                long: "LONG (L)",
+                short: "SHORT (S)"
+            },
+            ru: {
+                title: "Crypto Flow Pro",
+                playersCount: "Количество игроков (2-4):",
+                startGame: "Начать игру",
+                beginner: "Новичок",
+                intermediate: "Средний",
+                expert: "Эксперт",
+                players: "Игроки",
+                makePrediction: "Сделать прогноз",
+                addLevel: "Добавить уровень",
+                clearLevels: "Стереть уровни",
+                addMA: "Добавить MA",
+                exit: "Выход",
+                gameOver: "Игра завершена! 🎉",
+                newGame: "Новая игра",
+                winner: "🏆 Победитель:",
+                finalBalance: "Финальный баланс:",
+                totalProfit: "Общая прибыль:",
+                correct: "✅ Правильно! Тренд:",
+                wrong: "❌ Неверно! Правильный ответ:",
+                initialPrice: "Начальная цена:",
+                finalPrice: "Конечная цена:",
+                change: "Изменение:",
+                theory: "Теория",
+                showTheory: "Показать теорию",
+                hideTheory: "Скрыть теорию",
+                cryptoEducation: "Крипто-образование",
+                myAchievements: "Мои достижения",
+                achievementsDesc: "Выполняйте задания, чтобы разблокировать достижения и улучшить свои торговые навыки!",
+                quickTradingTips: "Быстрые торговые советы:",
+                tip1: "Ищите последовательные более высокие максимумы и минимумы при восходящем тренде",
+                tip2: "Обращайте внимание на уровни поддержки и сопротивления",
+                tip3: "Учитывайте плотность тренда при прогнозировании",
+                tip4: "Используйте клавиши L/S для быстрых прогнозов, Пробел для добавления уровней",
+                theoryTitle: "Теория: правила направления движения",
+                theoryIntro: "Паттерны направления движения — это графические модели, которые формируются на графиках цен. Вот несколько основных паттернов:",
+                uptrend: "Восходящий тренд",
+                uptrendDesc: "Характеризуется последовательностью более высоких максимумов и минимумов. Цена движется вверх.",
+                downtrend: "Нисходящий тренд",
+                downtrendDesc: "Характеризуется последовательностью более низких максимумов и минимумов. Цена движется вниз.",
+                flag: "Флаг",
+                flagDesc: "Флаг — это паттерн продолжения, который формируется после сильного движения цены. Цена движется в направлении первоначального тренда.",
+                headAndShoulders: "Голова и плечи",
+                headAndShouldersDesc: "Разворотный паттерн, который сигнализирует о возможном изменении тренда. Цена разворачивается вниз.",
+                doubleTop: "Двойная вершина",
+                doubleTopDesc: "Разворотный паттерн, который формируется, когда цена дважды достигает одного уровня сопротивления. Цена разворачивается вниз.",
+                doubleBottom: "Двойное дно",
+                doubleBottomDesc: "Разворотный паттерн, который формируется, когда цена дважды достигает одного уровня поддержки. Цена разворачивается вверх.",
+                totalMoves: "Всего ходов",
+                currentRound: "Текущий раунд",
+                secondsLeft: "Секунд осталось",
+                cryptoBasics: "Основы криптовалют",
+                security: "Безопасность",
+                scamRecognition: "Распознавание мошенничества",
+                knowledgeTest: "Проверка знаний",
+                understandingCryptocurrencies: "Понимание криптовалют",
+                whatIsCryptocurrency: "Что такое криптовалюта?",
+                cryptoDefinition: "Криптовалюта - это цифровая или виртуальная форма валюты, которая использует криптографию для безопасности. В отличие от традиционных валют, она работает на децентрализованных системах, называемых блокчейнами.",
+                keyCharacteristics: "Ключевые характеристики:",
+                decentralization: "Децентрализация: Ни один центральный орган не контролирует ее",
+                transparency: "Прозрачность: Все транзакции записываются в публичный реестр",
+                security: "Безопасность: Криптографические методы защищают транзакции",
+                limitedSupply: "Ограниченное предложение: Большинство криптовалют имеют максимальное предложение",
+                bitcoin: "Биткоин (BTC)",
+                bitcoinDesc: "Первая криптовалюта, созданная в 2009 году. Часто называют 'цифровым золотом'.",
+                ethereum: "Эфириум (ETH)",
+                ethereumDesc: "Платформа для смарт-контрактов и децентрализованных приложений.",
+                altcoins: "Альткоины",
+                altcoinsDesc: "Альтернативные криптовалюты помимо Биткоина (Litecoin, Cardano и т.д.)",
+                stablecoins: "Стейблкоины",
+                stablecoinsDesc: "Криптовалюты, привязанные к стабильным активам, таким как доллар США.",
+                howBlockchainWorks: "Как работает блокчейн",
+                blockchainDefinition: "Блокчейн - это распределенная база данных, которая поддерживает непрерывно растущий список записей, называемых блоками.",
+                blockContains: "Каждый блок содержит:",
+                transactionData: "Данные транзакции",
+                timestamp: "Временную метку",
+                cryptographicHash: "Криптографический хэш предыдущего блока",
+                blockchainSecurity: "Это создает цепочку, в которой изменение любого блока потребует изменения всех последующих блоков, что делает систему чрезвычайно безопасной.",
+                cryptoSecurityEssentials: "Основы криптобезопасности",
+                protectingYourInvestments: "Защита ваших инвестиций",
+                useHardwareWallets: "Используйте аппаратные кошельки",
+                hardwareWalletsDesc: "Храните большие суммы в офлайн аппаратных кошельках, а не на биржах.",
+                securePrivateKeys: "Защитите свои приватные ключи",
+                privateKeysDesc: "Никогда не делитесь своими приватными ключами. Храните их в безопасности офлайн.",
+                enable2FA: "Включите двухфакторную аутентификацию",
+                enable2FADesc: "Всегда используйте 2FA на всех ваших криптоаккаунтах.",
+                verifyURLs: "Проверяйте URL-адреса веб-сайтов",
+                verifyURLsDesc: "Всегда проверяйте, что вы находитесь на законном веб-сайте, а не на фишинговой копии.",
+                typesOfWallets: "Типы кошельков",
+                hotWallets: "Горячие кошельки (подключены к интернету)",
+                exchangeWallets: "Биржевые кошельки: Удобны, но контролируются биржами",
+                softwareWallets: "Программные кошельки: Приложения на ваших устройствах",
+                webWallets: "Веб-кошельки: Доступны через браузеры",
+                coldWallets: "Холодные кошельки (офлайн)",
+                hardwareWalletsList: "Аппаратные кошельки: Физические устройства (Ledger, Trezor)",
+                paperWallets: "Бумажные кошельки: Распечатанные приватные ключи",
+                walletRule: "Правило: Храните только небольшие суммы в горячих кошельках для ежедневного использования. Храните большую часть в холодном хранилище.",
+                recognizingCryptoScams: "Распознавание криптомошенничества",
+                commonScamTypes: "Распространенные типы мошенничества",
+                phishingScams: "Фишинговые мошенничества",
+                phishingScamsDesc: "Поддельные электронные письма, веб-сайты или сообщения, выдающие себя за законные сервисы для кражи ваших учетных данных.",
+                fakeExchanges: "Фейковые биржи",
+                fakeExchangesDesc: "Мошеннические платформы, которые выглядят как настоящие биржи, но крадут ваши депозиты.",
+                ponziSchemes: "Схемы Понци",
+                ponziSchemesDesc: "Инвестиционные программы, которые обещают высокую доходность, но выплачивают ранним инвесторам деньги новых инвесторов.",
+                fakeICOs: "Фейковые ICO",
+                fakeICOsDesc: "Несуществующие проекты, собирающие средства для токенов, которые никогда не будут доставлены.",
+                impersonationScams: "Мошенничество с выдаванием себя за других",
+                impersonationScamsDesc: "Мошенники, выдающие себя за знаменитостей, влиятельных лиц или службу поддержки бирж.",
+                scamRecognitionTest: "Тест на распознавание мошенничества",
+                scamTestInstructions: "Прочитайте каждое сообщение и решите, является ли оно законным или мошенническим:",
+                cryptoKnowledgeTest: "Тест знаний о криптовалютах",
+                quizInstructions: "Проверьте свое понимание концепций криптовалют и практик безопасности.",
+                cryptoSafetyCertificate: "Сертификат криптобезопасности",
+                thisCertifies: "Настоящим удостоверяется, что",
+                completedCourse: "успешно завершил(а) курс обучения криптобезопасности",
+                date: "Дата:",
+                score: "Оценка:",
+                printCertificate: "Распечатать сертификат",
+                developedBy: "Разработано: Дао (Мустафаева) Гюлишан Ш.",
+                explanationTitle: "Объяснение",
+                patternAnalysis: "Анализ паттернов и уровней",
+                density: {
+                    low: "Низкая плотность (боковик)",
+                    mediumUp: "Умеренная плотность (вверх)",
+                    mediumDown: "Умеренная плотность (вниз)",
+                    highUp: "Высокая плотность (сильный вверх)",
+                    highDown: "Высокая плотность (сильный вниз)"
+                },
+                confirmExit: "Вы уверены, что хотите выйти?",
+                invalidPrediction: "Неверный ввод! Допустимые варианты:\nLong, L\nShort, S",
+                explanation: {
+                    longTrend: "Цена движется вверх, что указывает на восходящий тренд. Это может быть связано с увеличением спроса на актив или позитивными новостями, которые стимулируют покупки.",
+                    shortTrend: "Цена движется вниз, что указывает на нисходящий тренд. Это может быть связано с уменьшением спроса на актив или негативными новостями, которые стимулируют продажи.",
+                    uptrendPattern: "Последние свечи показывают восходящий тренд с последовательностью более высоких минимумов и максимумов.",
+                    downtrendPattern: "Последние свечи показывают нисходящий тренд с последовательностью более низких минимумов и максимумов.",
+                    resistanceBreak: "Произошел пробой уровня сопротивления, что подтверждает силу восходящего тренда.",
+                    supportBreak: "Произошел пробой уровня поддержки, что подтверждает силу нисходящего тренда.",
+                    flagPattern: "На графике наблюдается паттерн 'Флаг', который обычно указывает на продолжение текущего тренда."
+                },
+                long: "LONG (L)",
+                short: "SHORT (S)"
+            },
+            zh: {
+                title: "加密流 Pro",
+                playersCount: "玩家人数 (2-4):",
+                startGame: "开始游戏",
+                beginner: "初学者",
+                intermediate: "中级",
+                expert: "专家",
+                players: "玩家",
+                makePrediction: "做出预测",
+                addLevel: "添加水平",
+                clearLevels: "清除水平",
+                addMA: "添加MA",
+                exit: "退出",
+                gameOver: "游戏结束！🎉",
+                newGame: "新游戏",
+                winner: "🏆 赢家:",
+                finalBalance: "最终余额:",
+                totalProfit: "总利润:",
+                correct: "✅ 正确！趋势:",
+                wrong: "❌ 错误！正确答案:",
+                initialPrice: "初始价格:",
+                finalPrice: "最终价格:",
+                change: "变化:",
+                theory: "理论",
+                showTheory: "显示理论",
+                hideTheory: "隐藏理论",
+                cryptoEducation: "加密教育",
+                myAchievements: "我的成就",
+                achievementsDesc: "完成挑战以解锁成就并提高您的交易技能！",
+                quickTradingTips: "快速交易提示:",
+                tip1: "在上升趋势中寻找持续更高的高点和低点",
+                tip2: "注意支撑位和阻力位",
+                tip3: "在预测时考虑趋势密度",
+                tip4: "使用L/S键进行快速预测，空格键添加水平",
+                theoryTitle: "理论：趋势规则",
+                theoryIntro: "趋势模式是在价格图表上形成的图形模型。以下是一些基本模式：",
+                uptrend: "上升趋势",
+                uptrendDesc: "以一系列更高的高点和低点为特征。价格向上移动。",
+                downtrend: "下降趋势",
+                downtrendDesc: "以一系列更低的低点和高点为特征。价格向下移动。",
+                flag: "旗形",
+                flagDesc: "在强劲的价格走势后形成的延续模式。价格沿初始趋势方向移动。",
+                headAndShoulders: "头肩顶",
+                headAndShouldersDesc: "反转模式，预示着可能的趋势变化。价格反转向下。",
+                doubleTop: "双顶",
+                doubleTopDesc: "当价格两次达到阻力位时形成的反转模式。价格反转向下。",
+                doubleBottom: "双底",
+                doubleBottomDesc: "当价格两次达到支撑位时形成的反转模式。价格反转向上。",
+                totalMoves: "总移动次数",
+                currentRound: "当前回合",
+                secondsLeft: "剩余秒数",
+                cryptoBasics: "加密货币基础",
+                security: "安全",
+                scamRecognition: "诈骗识别",
+                knowledgeTest: "知识测试",
+                understandingCryptocurrencies: "了解加密货币",
+                whatIsCryptocurrency: "什么是加密货币？",
+                cryptoDefinition: "加密货币是一种使用密码学保证安全的数字或虚拟货币形式。与传统货币不同，它在称为区块链的去中心化系统上运行。",
+                keyCharacteristics: "主要特点：",
+                decentralization: "去中心化：没有中央机构控制它",
+                transparency: "透明度：所有交易都记录在公共分类账上",
+                security: "安全性：密码技术保护交易",
+                limitedSupply: "有限供应：大多数加密货币都有最大供应量",
+                bitcoin: "比特币 (BTC)",
+                bitcoinDesc: "第一种加密货币，创建于2009年。通常被称为'数字黄金'。",
+                ethereum: "以太坊 (ETH)",
+                ethereumDesc: "智能合约和去中心化应用程序的平台。",
+                altcoins: "山寨币",
+                altcoinsDesc: "比特币之外的替代加密货币（莱特币、卡尔达诺等）",
+                stablecoins: "稳定币",
+                stablecoinsDesc: "与美元等稳定资产挂钩的加密货币。",
+                howBlockchainWorks: "区块链如何运作",
+                blockchainDefinition: "区块链是一个分布式数据库，维护一个称为块的不断增长的记录列表。",
+                blockContains: "每个块包含：",
+                transactionData: "交易数据",
+                timestamp: "时间戳",
+                cryptographicHash: "前一个块的加密哈希",
+                blockchainSecurity: "这创建了一个链，其中更改任何块都需要更改所有后续块，使系统极其安全。",
+                cryptoSecurityEssentials: "加密安全要点",
+                protectingYourInvestments: "保护您的投资",
+                useHardwareWallets: "使用硬件钱包",
+                hardwareWalletsDesc: "将大量资金存储在离线硬件钱包中，而不是交易所。",
+                securePrivateKeys: "保护您的私钥",
+                privateKeysDesc: "切勿分享您的私钥。将它们安全地离线存储。",
+                enable2FA: "启用双因素身份验证",
+                enable2FADesc: "始终在所有加密账户上使用2FA。",
+                verifyURLs: "验证网站URL",
+                verifyURLsDesc: "始终检查您是否在合法网站上，而不是钓鱼副本。",
+                typesOfWallets: "钱包类型",
+                hotWallets: "热钱包（连接到互联网）",
+                exchangeWallets: "交易所钱包：方便但由交易所控制",
+                softwareWallets: "软件钱包：您设备上的应用程序",
+                webWallets: "网络钱包：可通过浏览器访问",
+                coldWallets: "冷钱包（离线）",
+                hardwareWalletsList: "硬件钱包：物理设备（Ledger, Trezor）",
+                paperWallets: "纸钱包：打印的私钥",
+                walletRule: "经验法则：仅在热钱包中保留少量资金供日常使用。将大部分存储在冷存储中。",
+                recognizingCryptoScams: "识别加密诈骗",
+                commonScamTypes: "常见诈骗类型",
+                phishingScams: "网络钓鱼诈骗",
+                phishingScamsDesc: "冒充合法服务的虚假电子邮件、网站或消息，以窃取您的凭据。",
+                fakeExchanges: "虚假交易所",
+                fakeExchangesDesc: "看起来像真实交易所但窃取您存款的欺诈平台。",
+                ponziSchemes: "庞氏骗局",
+                ponziSchemesDesc: "承诺高回报但用新投资者的钱支付早期投资者的投资计划。",
+                fakeICOs: "虚假ICO",
+                fakeICOsDesc: "为永远不会交付的代币筹集资金的不存在项目。",
+                impersonationScams: "冒充诈骗",
+                impersonationScamsDesc: "冒充名人、影响者或交易所支持的骗子。",
+                scamRecognitionTest: "诈骗识别测试",
+                scamTestInstructions: "阅读每条消息并决定它是合法的还是诈骗：",
+                cryptoKnowledgeTest: "加密知识测试",
+                quizInstructions: "测试您对加密货币概念和安全实践的理解。",
+                cryptoSafetyCertificate: "加密安全证书",
+                thisCertifies: "兹证明",
+                completedCourse: "已成功完成加密安全教育课程",
+                date: "日期：",
+                score: "分数：",
+                printCertificate: "打印证书",
+                developedBy: "开发人员：Dao (Mustafaeva) Gyulishan Sh.",
+                explanationTitle: "解释",
+                patternAnalysis: "模式和水平分析",
+                density: {
+                    low: "低密度（横盘）",
+                    mediumUp: "中等密度（向上）",
+                    mediumDown: "中等密度（向下）",
+                    highUp: "高密度（强烈向上）",
+                    highDown: "高密度（强烈向下）"
+                },
+                confirmExit: "您确定要退出吗？",
+                invalidPrediction: "无效输入！有效选项:\nLong, L\nShort, S",
+                explanation: {
+                    longTrend: "价格正在上涨，表明上升趋势。这可能是由于资产需求增加或利好消息刺激购买。",
+                    shortTrend: "价格正在下跌，表明下降趋势。这可能是由于资产需求减少或负面消息刺激抛售。",
+                    uptrendPattern: "最近的蜡烛显示上升趋势，低点和高点依次升高。",
+                    downtrendPattern: "最近的蜡烛显示下降趋势，低点和高点依次降低。",
+                    resistanceBreak: "阻力位被突破，确认了上升趋势的强度。",
+                    supportBreak: "支撑位被突破，确认了下降趋势的强度。",
+                    flagPattern: "图表上观察到'旗形'模式，通常表示当前趋势的延续。"
+                },
+                long: "LONG (L)",
+                short: "SHORT (S)"
+            }
+        };
+
+        // Initialize game
+        window.onload = function() {
+            const bgMusic = document.getElementById('bg-music');
+            bgMusic.volume = 0.2;
+            bgMusic.play().catch(e => console.log("Autoplay prevented:", e));
+            updateAllTexts();
+            drawPatterns();
+            initializeAchievements();
+            initializeEducationContent();
+            
+            // Initialize player names inputs
+            document.getElementById('playersCount').dispatchEvent(new Event('input'));
+            
+            // Start news ticker animation
+            startNewsTicker();
+            
+            // Add keyboard event listeners
+            document.addEventListener('keydown', handleKeyboardInput);
+        };
+
+        // Keyboard shortcuts for computer
+        function handleKeyboardInput(e) {
+            // Only process if game is active and not in an input field
+            if (document.activeElement.tagName === 'INPUT') return;
+            
+            switch(e.key.toLowerCase()) {
+                case 'l':
+                    if (gameActive && document.getElementById('chart-container').style.display === 'block') {
+                        makePrediction('long');
+                    }
+                    break;
+                case 's':
+                    if (gameActive && document.getElementById('chart-container').style.display === 'block') {
+                        makePrediction('short');
+                    }
+                    break;
+                case ' ':
+                    if (gameActive && document.getElementById('chart-container').style.display === 'block') {
+                        e.preventDefault();
+                        addPriceLevel();
+                    }
+                    break;
+                case 'arrowright':
+                    if (gameActive) {
+                        nextPlayer();
+                    }
+                    break;
+                case 'arrowleft':
+                    if (gameActive) {
+                        previousPlayer();
+                    }
+                    break;
+                case 't':
+                    toggleTheory();
+                    break;
+                case 'e':
+                    toggleEducation();
+                    break;
+                case 'a':
+                    toggleAchievements();
+                    break;
+            }
+        }
+
+        function toggleShortcuts() {
+            const shortcuts = document.querySelector('.keyboard-shortcuts');
+            if (shortcuts.style.display === 'none' || shortcuts.style.display === '') {
+                shortcuts.style.display = 'block';
+            } else {
+                shortcuts.style.display = 'none';
+            }
+        }
+
+        function previousPlayer() {
+            if (!gameActive) return;
+
+            players[currentPlayerIndex].active = false;
+            currentPlayerIndex = (currentPlayerIndex - 1 + players.length) % players.length;
+            players[currentPlayerIndex].active = true;
+            updatePlayers();
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            updateAllTexts();
+            updateEducationContent();
+        }
+
+        function updateAllTexts() {
+            const trans = translations[currentLanguage];
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (trans[key]) {
+                    element.textContent = trans[key];
+                }
+            });
+            
+            // Update button texts for theory panel
+            const theoryButton = document.querySelector('.btn-theory');
+            if (document.querySelector('.theory-panel').style.display === 'block') {
+                theoryButton.textContent = trans.hideTheory;
+            } else {
+                theoryButton.textContent = trans.showTheory;
+            }
+            
+            // Update news ticker
+            updateNewsTicker();
+        }
+
+        function setDifficulty(level) {
+            gameDifficulty = level;
+            
+            // Update UI
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update game parameters based on difficulty
+            switch(level) {
+                case 'beginner':
+                    timeLeft = 60;
+                    break;
+                case 'intermediate':
+                    timeLeft = 45;
+                    break;
+                case 'expert':
+                    timeLeft = 30;
+                    break;
+            }
+            
+            // Update timer display
+            document.getElementById('timeLeft').textContent = timeLeft;
+            
+            // Unlock achievement if playing on expert
+            if (level === 'expert') {
+                unlockAchievement('risk_taker');
+            }
+        }
+
+        function startGame() {
+            const count = parseInt(document.getElementById('playersCount').value);
+            players = [];
+            
+            for (let i = 0; i < count; i++) {
+                const name = document.getElementById(`playerName${i}`).value || translations[currentLanguage].players.replace(':', '') + ' ' + (i+1);
+                players.push({
+                    name: name,
+                    balance: 10000,
+                    profit: 0,
+                    active: i === 0,
+                    correctPredictions: 0,
+                    consecutiveCorrect: 0
+                });
+            }
+
+            document.querySelector('.setup-panel').style.display = 'none';
+            document.querySelector('.game-container').style.display = 'grid';
+            document.querySelector('.btn-theory').style.display = 'none';
+            document.querySelector('.btn-education').style.display = 'none';
+            document.querySelector('.btn-achievements').style.display = 'none';
+            
+            initGameBoard();
+            updatePlayers();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = gameDifficulty === 'beginner' ? 60 : gameDifficulty === 'intermediate' ? 45 : 30;
+            document.getElementById('timeLeft').textContent = timeLeft;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timeLeft').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    // Auto-make a prediction if time runs out
+                    if (gameActive) {
+                        makePrediction('auto');
+                    }
+                }
+            }, 1000);
+        }
+
+        function generateCandles() {
+            const candles = [];
+            let price = 300 + Math.random() * 100;
+            
+            // Adjust volatility based on difficulty
+            let volatility = 0.2;
+            if (gameDifficulty === 'intermediate') volatility = 0.3;
+            if (gameDifficulty === 'expert') volatility = 0.4;
+            
+            // Generate smoother candles
+            for (let i = 0; i < 20; i++) {
+                const open = price;
+                const trendFactor = (Math.random() * volatility * 2) - volatility; // Smoother trend
+                const close = open * (1 + trendFactor);
+                const high = Math.max(open, close) * (1 + Math.random() * 0.1);
+                const low = Math.min(open, close) * (1 - Math.random() * 0.1);
+                candles.push({ open, high, low, close });
+                price = close;
+            }
+            
+            return { 
+                candles, 
+                density: calculateTrendDensity(candles) 
+            };
+        }
+
+        function calculateTrendDensity(candles) {
+            if (candles.length < 2) return 0;
+            
+            let upMoves = 0, downMoves = 0;
+            for (let i = 1; i < candles.length; i++) {
+                candles[i].close > candles[i-1].close ? upMoves++ : downMoves++;
+            }
+            
+            return (upMoves - downMoves) / (upMoves + downMoves);
+        }
+
+        function drawCandles(candles) {
+            requestAnimationFrame(() => {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const allPrices = candles.flatMap(c => [c.high, c.low]);
+                currentChart.minPrice = Math.min(...allPrices);
+                currentChart.maxPrice = Math.max(...allPrices);
+                const scaleY = canvas.height / (currentChart.maxPrice - currentChart.minPrice);
+
+                candles.forEach((candle, index) => {
+                    const x = 30 + index * 30;
+                    const color = candle.close > candle.open ? '#4CAF50' : '#F44336';
+
+                    // Wick
+                    ctx.beginPath();
+                    ctx.moveTo(x + 10, (currentChart.maxPrice - candle.high) * scaleY);
+                    ctx.lineTo(x + 10, (currentChart.maxPrice - candle.low) * scaleY);
+                    ctx.strokeStyle = '#666';
+                    ctx.stroke();
+
+                    // Body
+                    ctx.fillStyle = color;
+                    ctx.fillRect(
+                        x,
+                        (currentChart.maxPrice - Math.max(candle.open, candle.close)) * scaleY,
+                        20,
+                        Math.abs(candle.open - candle.close) * scaleY
+                    );
+                });
+
+                // Draw moving averages if they exist
+                if (currentChart.movingAverages) {
+                    currentChart.movingAverages.forEach(ma => {
+                        drawMovingAverage(ma.data, ma.color, ma.period);
+                    });
+                }
+
+                updatePriceAxis();
+            });
+        }
+
+        function drawMovingAverage(data, color, period) {
+            const ctx = canvas.getContext('2d');
+            const scaleY = canvas.height / (currentChart.maxPrice - currentChart.minPrice);
+            
+            ctx.beginPath();
+            ctx.moveTo(30, (currentChart.maxPrice - data[0]) * scaleY);
+            
+            data.forEach((value, index) => {
+                const x = 30 + index * 30;
+                const y = (currentChart.maxPrice - value) * scaleY;
+                ctx.lineTo(x, y);
+            });
+            
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        function addMovingAverage() {
+            if (!currentChart) return;
+            
+            const trans = translations[currentLanguage];
+            const period = parseInt(prompt(trans.addMA + ' (e.g., 5, 10):', '5'));
+            if (isNaN(period) || period < 2 || period > currentChart.candles.length) {
+                alert('Please enter a valid period between 2 and ' + currentChart.candles.length);
+                return;
+            }
+            
+            // Calculate moving average
+            const maData = [];
+            for (let i = 0; i <= currentChart.candles.length - period; i++) {
+                let sum = 0;
+                for (let j = 0; j < period; j++) {
+                    sum += currentChart.candles[i + j].close;
+                }
+                maData.push(sum / period);
+            }
+            
+            // Add to chart
+            if (!currentChart.movingAverages) {
+                currentChart.movingAverages = [];
+            }
+            
+            const colors = ['#FF5722', '#9C27B0', '#3F51B5'];
+            const color = colors[currentChart.movingAverages.length % colors.length];
+            
+            currentChart.movingAverages.push({
+                data: maData,
+                color: color,
+                period: period
+            });
+            
+            drawCandles(currentChart.candles);
+        }
+
+        function updatePriceAxis() {
+            const axisContainer = document.getElementById('price-axis');
+            axisContainer.innerHTML = '';
+            
+            const priceStep = (currentChart.maxPrice - currentChart.minPrice) / 5;
+            for(let i = 0; i <= 5; i++) {
+                const price = currentChart.minPrice + priceStep * i;
+                const y = (currentChart.maxPrice - price) * (canvas.height / (currentChart.maxPrice - currentChart.minPrice));
+                
+                const axisLabel = document.createElement('div');
+                axisLabel.style.position = 'absolute';
+                axisLabel.style.top = `${y - 10}px`;
+                axisLabel.style.right = '0';
+                axisLabel.textContent = price.toFixed(2);
+                axisContainer.appendChild(axisLabel);
+            }
+        }
+
+        function showChart(crypto) {
+            document.getElementById('chart-container').style.display = 'none';
+            document.getElementById('result').innerHTML = '';
+            
+            setTimeout(() => {
+                const { candles, density } = generateCandles();
+                
+                currentChart = {
+                    crypto: crypto,
+                    candles: candles,
+                    startPrice: candles[0].open,
+                    endPrice: candles[candles.length - 1].close,
+                    minPrice: 0,
+                    maxPrice: 0,
+                    levels: [],
+                    density: density,
+                    movingAverages: []
+                };
+                
+                drawCandles(candles);
+                drawPriceLevels();
+                updateDensityIndicator(density);
+                document.getElementById('chart-container').style.display = 'block';
+                
+                // Reset timer when showing a new chart
+                startTimer();
+            }, 100);
+        }
+
+        function updateDensityIndicator(density) {
+            let densityElement = document.getElementById('density-indicator');
+            
+            if (!densityElement) {
+                densityElement = document.createElement('div');
+                densityElement.id = 'density-indicator';
+                densityElement.className = 'density-indicator';
+                document.getElementById('chart-container').appendChild(densityElement);
+            }
+            
+            const trans = translations[currentLanguage].density;
+            let densityText;
+            if (Math.abs(density) < 0.3) {
+                densityText = trans.low;
+            } else if (Math.abs(density) < 0.6) {
+                densityText = density > 0 ? trans.mediumUp : trans.mediumDown;
+            } else {
+                densityText = density > 0 ? trans.highUp : trans.highDown;
+            }
+            
+            densityElement.innerHTML = `
+                <div>${window.innerWidth > 600 ? translations[currentLanguage].densityTitle || 'Trend Density: ' : ''}${densityText}</div>
+                <div class="density-bar">
+                    <div class="density-marker" style="left: ${(density + 1) * 50}%;"></div>
+                </div>
+                ${window.innerWidth > 600 ? 
+                    '<div style="font-size: 10px; text-align: center; margin-top: 3px;">← ' + (translations[currentLanguage].downtrend || 'Downtrend') + ' | ' + (translations[currentLanguage].uptrend || 'Uptrend') + ' →</div>' : 
+                    ''}
+            `;
+        }
+
+        function addPriceLevel() {
+            if (!currentChart) return;
+            const trans = translations[currentLanguage];
+            const price = parseFloat(prompt(trans.addLevel + ':', currentChart.endPrice.toFixed(2)));
+            if (isNaN(price)) return;
+            
+            currentChart.levels.push({
+                id: Date.now(),
+                price: price
+            });
+            drawPriceLevels();
+        }
+
+        function clearLevels() {
+            if(currentChart) {
+                currentChart.levels = [];
+                currentChart.movingAverages = [];
+                drawPriceLevels();
+                drawCandles(currentChart.candles);
+            }
+        }
+
+        function drawPriceLevels() {
+            overlay.innerHTML = '';
+            
+            currentChart.levels.forEach(level => {
+                const y = (currentChart.maxPrice - level.price) * 
+                         (canvas.height / (currentChart.maxPrice - currentChart.minPrice));
+                
+                const line = document.createElement('div');
+                line.className = 'level-line';
+                line.style.top = `${y}px`;
+                line.dataset.levelId = level.id;
+                
+                const handle = document.createElement('div');
+                handle.className = 'level-handle';
+                handle.style.top = `${y}px`;
+                handle.dataset.levelId = level.id;
+                handle.addEventListener('mousedown', startDragging);
+                handle.addEventListener('touchstart', startDragging);
+                
+                overlay.appendChild(line);
+                overlay.appendChild(handle);
+            });
+        }
+
+        function startDragging(e) {
+            e.preventDefault();
+            const handle = e.target;
+            const rect = canvas.getBoundingClientRect();
+            
+            let clientY;
+            if (e.type === 'mousedown') {
+                clientY = e.clientY;
+            } else if (e.type === 'touchstart') {
+                clientY = e.touches[0].clientY;
+            }
+
+            dragging = {
+                handle: handle,
+                startY: clientY - rect.top,
+                startTop: parseFloat(handle.style.top),
+                levelId: handle.dataset.levelId
+            };
+            
+            document.addEventListener('mousemove', onDragging);
+            document.addEventListener('mouseup', stopDragging);
+            document.addEventListener('touchmove', onDragging, { passive: false });
+            document.addEventListener('touchend', stopDragging);
+        }
+
+        function onDragging(e) {
+            if (!dragging) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            
+            let clientY;
+            if (e.type === 'mousemove') {
+                clientY = e.clientY;
+            } else if (e.type === 'touchmove') {
+                clientY = e.touches[0].clientY;
+            }
+
+            const newY = clientY - rect.top;
+            const delta = newY - dragging.startY;
+            const newTop = Math.max(0, Math.min(canvas.height, dragging.startTop + delta));
+            
+            document.querySelectorAll(`[data-level-id="${dragging.levelId}"]`)
+                .forEach(el => el.style.top = `${newTop}px`);
+        }
+
+        function stopDragging() {
+            if (!dragging) return;
+            
+            const newTop = parseFloat(dragging.handle.style.top);
+            const scaleY = canvas.height / (currentChart.maxPrice - currentChart.minPrice);
+            const newPrice = currentChart.maxPrice - (newTop / scaleY);
+            
+            const level = currentChart.levels.find(l => l.id == dragging.levelId);
+            if (level) level.price = newPrice;
+            
+            dragging = null;
+            document.removeEventListener('mousemove', onDragging);
+            document.removeEventListener('mouseup', stopDragging);
+            document.removeEventListener('touchmove', onDragging);
+            document.removeEventListener('touchend', stopDragging);
+        }
+
+        function makePrediction(prediction = null) {
+            if (!gameActive) return;
+
+            if (!prediction) {
+                prediction = prompt(translations[currentLanguage].makePrediction + ' (Long/Short):')?.toLowerCase().trim();
+            }
+            
+            const validInputs = {
+                'long': 'long', 'l': 'long',
+                'short': 'short', 's': 'short'
+            };
+
+            if (!prediction || !validInputs[prediction]) {
+                if (prediction !== 'auto') {
+                    alert(translations[currentLanguage].invalidPrediction);
+                }
+                return;
+            }
+
+            const userPrediction = validInputs[prediction];
+            const actualDirection = currentChart.endPrice > currentChart.startPrice ? 'long' : 'short';
+            const difference = (currentChart.endPrice - currentChart.startPrice).toFixed(2);
+
+            const trans = translations[currentLanguage];
+            let explanation = `${trans.initialPrice} $${currentChart.startPrice.toFixed(2)}\n`;
+            explanation += `${trans.finalPrice} $${currentChart.endPrice.toFixed(2)}\n`;
+            explanation += `${trans.change} ${difference}$\n`;
+            explanation += `${trans.densityTitle || 'Trend density'}: ${currentChart.density.toFixed(2)}\n\n`;
+
+            const isCorrect = userPrediction === actualDirection;
+            if (isCorrect) {
+                explanation += `${trans.correct} ${actualDirection.toUpperCase()}\n`;
+                players[currentPlayerIndex].balance += 1500;
+                players[currentPlayerIndex].profit += 1500;
+                players[currentPlayerIndex].correctPredictions++;
+                players[currentPlayerIndex].consecutiveCorrect++;
+                document.getElementById('correct-sound').play().catch(e => console.log("Audio error:", e));
+                
+                // Check for perfect round achievement
+                if (players[currentPlayerIndex].consecutiveCorrect >= 5) {
+                    unlockAchievement('perfect_round');
+                }
+                
+                // Check for trend master achievement
+                if (players[currentPlayerIndex].correctPredictions >= 10) {
+                    unlockAchievement('trend_master');
+                }
+            } else {
+                explanation += `${trans.wrong} ${actualDirection.toUpperCase()}\n`;
+                players[currentPlayerIndex].balance -= 1000;
+                players[currentPlayerIndex].profit -= 1000;
+                players[currentPlayerIndex].consecutiveCorrect = 0;
+                document.getElementById('wrong-sound').play().catch(e => console.log("Audio error:", e));
+            }
+
+            // Add trading theory explanation
+            explanation += "\n" + trans.explanationTitle + ":\n";
+            if (actualDirection === 'long') {
+                explanation += trans.explanation.longTrend + "\n";
+            } else {
+                explanation += trans.explanation.shortTrend + "\n";
+            }
+
+            // Pattern and level analysis
+            explanation += "\n" + trans.patternAnalysis + ":\n";
+            const candles = currentChart.candles;
+            const lastCandles = candles.slice(-5); // Analyze last 5 candles
+
+            // Check for uptrend
+            if (lastCandles.every((candle, i) => i === 0 || candle.close > lastCandles[i - 1].close)) {
+                explanation += trans.explanation.uptrendPattern + "\n";
+            }
+
+            // Check for downtrend
+            if (lastCandles.every((candle, i) => i === 0 || candle.close < lastCandles[i - 1].close)) {
+                explanation += trans.explanation.downtrendPattern + "\n";
+            }
+
+            // Check for resistance break (for long)
+            if (actualDirection === 'long') {
+                const resistanceLevels = currentChart.levels.filter(level => level.price > currentChart.startPrice);
+                if (resistanceLevels.length > 0) {
+                    const brokenResistance = resistanceLevels.some(level => currentChart.endPrice > level.price);
+                    if (brokenResistance) {
+                        explanation += trans.explanation.resistanceBreak + "\n";
+                    }
+                }
+            }
+
+            // Check for support break (for short)
+            if (actualDirection === 'short') {
+                const supportLevels = currentChart.levels.filter(level => level.price < currentChart.startPrice);
+                if (supportLevels.length > 0) {
+                    const brokenSupport = supportLevels.some(level => currentChart.endPrice < level.price);
+                    if (brokenSupport) {
+                        explanation += trans.explanation.supportBreak + "\n";
+                    }
+                }
+            }
+
+            // Check for flag pattern
+            if (lastCandles.length >= 3 && lastCandles[0].close > lastCandles[1].close && lastCandles[1].close < lastCandles[2].close) {
+                explanation += trans.explanation.flagPattern + "\n";
+            }
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="${isCorrect ? 'correct' : 'wrong'}">${explanation}</div>`;
+            nextPlayer();
+        }
+
+        function nextPlayer() {
+            if (!gameActive) return;
+
+            totalMoves++;
+            document.getElementById('totalMoves').textContent = totalMoves;
+            
+            // Update round if all players have played
+            if (totalMoves % players.length === 0) {
+                currentRound++;
+                document.getElementById('currentRound').textContent = currentRound;
+            }
+            
+            const maxTotalMoves = players.length * MAX_MOVES_PER_PLAYER;
+            const progress = document.querySelector('.progress');
+            progress.style.width = `${(totalMoves / maxTotalMoves) * 100}%`;
+
+            if (totalMoves >= maxTotalMoves) {
+                endGame();
+                return;
+            }
+
+            players[currentPlayerIndex].active = false;
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            players[currentPlayerIndex].active = true;
+            updatePlayers();
+            
+            // Reset timer for next player
+            startTimer();
+        }
+
+        function exitGame() {
+            if (confirm(translations[currentLanguage].confirmExit)) {
+                location.reload();
+            }
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            document.querySelector('.game-container').style.display = 'none';
+            document.getElementById('chart-container').style.display = 'none';
+            
+            const winner = players.reduce((prev, current) => 
+                (prev.balance > current.balance) ? prev : current);
+            
+            // Check for first win achievement
+            if (winner && !achievements.find(a => a.id === 'first_win').unlocked) {
+                unlockAchievement('first_win');
+            }
+            
+            // Check for high roller achievement
+            if (winner.balance >= 50000) {
+                unlockAchievement('high_roller');
+            }
+            
+            const endScreen = document.getElementById('end-screen');
+            endScreen.style.display = 'block';
+            const trans = translations[currentLanguage];
+            document.getElementById('winner-text').innerHTML = `
+                <h3>${trans.winner} ${winner.name}</h3>
+                <p>${trans.finalBalance} $${winner.balance.toLocaleString()}</p>
+                <p>${trans.totalProfit} $${winner.profit.toLocaleString()}</p>
+            `;
+            
+            // Show unlocked achievements
+            const unlockedAchievements = achievements.filter(a => a.unlocked);
+            if (unlockedAchievements.length > 0) {
+                const achievementsHTML = unlockedAchievements.map(a => `
+                    <div style="display: flex; align-items: center; margin: 10px 0; background: #e8f5e9; padding: 10px; border-radius: 8px;">
+                        <span style="font-size: 24px; margin-right: 10px;">${a.icon}</span>
+                        <div>
+                            <strong>${a.name}</strong><br>
+                            <small>${a.description}</small>
+                        </div>
+                    </div>
+                `).join('');
+                
+                document.getElementById('achievements-unlocked').innerHTML = `
+                    <h3>🏆 ${trans.achievementsUnlocked || 'Achievements Unlocked'}!</h3>
+                    ${achievementsHTML}
+                `;
+            }
+        
+            document.getElementById('bg-music').pause();
+        }
+
+        function updatePlayers() {
+            const playersList = document.getElementById('playersList');
+            const trans = translations[currentLanguage];
+            playersList.innerHTML = players.map(player => `
+                <div class="player-card ${player.active ? 'active' : ''}">
+                    <div class="player-name">${player.name} ${player.active ? '👈' : ''}</div>
+                    <div class="player-stats">
+                        <div>${trans.finalBalance || 'Balance:'} $${player.balance.toLocaleString()}</div>
+                        <div>${trans.totalProfit || 'Profit:'} $${player.profit.toLocaleString()}</div>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 12px; color: #666;">
+                        ${trans.correctPredictions || 'Correct:'} ${player.correctPredictions} | ${trans.consecutive || 'Consecutive:'} ${player.consecutiveCorrect}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('playersCount').addEventListener('input', function(e) {
+            const count = parseInt(e.target.value);
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                html += `<input type="text" placeholder="${translations[currentLanguage].players.replace(':', '')} ${i+1} ${translations[currentLanguage].name || 'name'}" id="playerName${i}">`;
+            }
+            document.getElementById('namesInputs').innerHTML = html;
+        });
+
+        function initGameBoard() {
+            const cryptoPairs = {
+                en: ['BTC/USDT', 'ETH/USDT', 'ADA/USDT', 'DOGE/USDT', 'SOL/USDT', 'DOT/USDT'],
+                ru: ['BTC/USDT', 'ETH/USDT', 'ADA/USDT', 'DOGE/USDT', 'SOL/USDT', 'DOT/USDT'],
+                zh: ['BTC/USDT', 'ETH/USDT', 'ADA/USDT', 'DOGE/USDT', 'SOL/USDT', 'DOT/USDT']
+            };
+            
+            const cryptos = cryptoPairs[currentLanguage] || cryptoPairs.en;
+            document.getElementById('gameBoard').innerHTML = cryptos.map(c => `
+                <div class="crypto-cell" onclick="showChart('${c}')">${c}</div>
+            `).join('');
+        }
+
+        function drawPatterns() {
+            const uptrendCtx = document.getElementById('uptrendChart').getContext('2d');
+            const downtrendCtx = document.getElementById('downtrendChart').getContext('2d');
+            const flagCtx = document.getElementById('flagChart').getContext('2d');
+            const headAndShouldersCtx = document.getElementById('headAndShouldersChart').getContext('2d');
+            const doubleTopCtx = document.getElementById('doubleTopChart').getContext('2d');
+            const doubleBottomCtx = document.getElementById('doubleBottomChart').getContext('2d');
+
+            drawLinePattern(uptrendCtx, [50, 100, 150, 200, 250], '#4CAF50');
+            drawLinePattern(downtrendCtx, [250, 200, 150, 100, 50], '#F44336');
+            drawLinePattern(flagCtx, [100, 200, 150, 160, 170, 180, 190, 200], '#2196F3');
+            drawLinePattern(headAndShouldersCtx, [100, 150, 200, 150, 100, 150, 100], '#FF9800');
+            drawLinePattern(doubleTopCtx, [100, 200, 150, 200, 100], '#9C27B0');
+            drawLinePattern(doubleBottomCtx, [200, 100, 150, 100, 200], '#00BCD4');
+        }
+
+        function drawLinePattern(ctx, data, color) {
+            ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+            const minPrice = Math.min(...data);
+            const maxPrice = Math.max(...data);
+            const scaleY = ctx.canvas.height / (maxPrice - minPrice);
+
+            ctx.beginPath();
+            ctx.moveTo(0, ctx.canvas.height - (data[0] - minPrice) * scaleY);
+
+            data.forEach((price, index) => {
+                const x = (ctx.canvas.width / (data.length - 1)) * index;
+                const y = ctx.canvas.height - (price - minPrice) * scaleY;
+                ctx.lineTo(x, y);
+            });
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        function toggleTheory() {
+            const theoryPanel = document.querySelector('.theory-panel');
+            const theoryButton = document.querySelector('.btn-theory');
+            if (theoryPanel.style.display === 'none' || theoryPanel.style.display === '') {
+                theoryPanel.style.display = 'block';
+                theoryButton.textContent = translations[currentLanguage].hideTheory;
+            } else {
+                theoryPanel.style.display = 'none';
+                theoryButton.textContent = translations[currentLanguage].showTheory;
+            }
+        }
+
+        // Achievements system
+        function initializeAchievements() {
+            const grid = document.getElementById('achievementsGrid');
+            grid.innerHTML = achievements.map(achievement => `
+                <div class="achievement-card ${achievement.unlocked ? 'unlocked' : 'locked'}">
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-title">${achievement.name}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                </div>
+            `).join('');
+        }
+
+        function unlockAchievement(achievementId) {
+            const achievement = achievements.find(a => a.id === achievementId);
+            if (achievement && !achievement.unlocked) {
+                achievement.unlocked = true;
+                initializeAchievements(); // Refresh the display
+                
+                // Show notification
+                showAchievementNotification(achievement);
+                
+                // Play sound
+                document.getElementById('achievement-sound').play().catch(e => console.log("Audio error:", e));
+            }
+        }
+
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: white;
+                padding: 15px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                display: flex;
+                align-items: center;
+                z-index: 10000;
+                animation: slideIn 0.5s ease-out;
+                border-left: 4px solid var(--accent-color);
+            `;
+            
+            notification.innerHTML = `
+                <span style="font-size: 24px; margin-right: 10px;">${achievement.icon}</span>
+                <div>
+                    <strong>${translations[currentLanguage].achievementUnlocked || 'Achievement Unlocked'}!</strong><br>
+                    <span>${achievement.name}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        function toggleAchievements() {
+            const achievementsPanel = document.querySelector('.achievements-panel');
+            const achievementsButton = document.querySelector('.btn-achievements');
+            
+            if (achievementsPanel.style.display === 'none' || achievementsPanel.style.display === '') {
+                achievementsPanel.style.display = 'block';
+                achievementsButton.textContent = translations[currentLanguage].backToGame || 'Back to Game';
+                // Hide other panels
+                document.querySelector('.setup-panel').style.display = 'none';
+                document.querySelector('.game-container').style.display = 'none';
+                document.querySelector('.theory-panel').style.display = 'none';
+                document.querySelector('.education-panel').style.display = 'none';
+            } else {
+                achievementsPanel.style.display = 'none';
+                achievementsButton.textContent = translations[currentLanguage].myAchievements;
+            }
+        }
+
+        // News ticker
+        function startNewsTicker() {
+            updateNewsTicker();
+            
+            setInterval(updateNewsTicker, 5000);
+        }
+
+        function updateNewsTicker() {
+            const newsItems = {
+                en: [
+                    "Bitcoin reaches new all-time high",
+                    "Ethereum upgrade scheduled for next month",
+                    "Regulatory news impacts market sentiment",
+                    "New DeFi protocol launches with innovative features",
+                    "Major company announces Bitcoin adoption",
+                    "Market analysts predict bullish trend continuation"
+                ],
+                ru: [
+                    "Биткоин достиг нового исторического максимума",
+                    "Обновление Ethereum запланировано на следующий месяц",
+                    "Новости регулирования влияют на настроения рынка",
+                    "Запущен новый DeFi-протокол с инновационными функциями",
+                    "Крупная компания объявила о принятии Биткоина",
+                    "Аналитики рынка предсказывают продолжение бычьего тренда"
+                ],
+                zh: [
+                    "比特币达到新的历史高点",
+                    "以太坊升级计划于下个月进行",
+                    "监管新闻影响市场情绪",
+                    "新的DeFi协议推出创新功能",
+                    "大公司宣布采用比特币",
+                    "市场分析师预测看涨趋势将持续"
+                ]
+            };
+            
+            const items = newsItems[currentLanguage] || newsItems.en;
+            const content = document.getElementById('newsTickerContent');
+            content.textContent = `• ${items[0]} • ${items[1]} • ${items[2]}`;
+        }
+
+        // Education module functions
+        function initializeEducationContent() {
+            // Initialize scam tests with translations
+            educationState.scamTests = [
+                {
+                    type: 'email',
+                    title: translations[currentLanguage].phishingScams || 'Phishing Scams',
+                    content: translations[currentLanguage].phishingExample || 'Dear user, we detected suspicious activity on your account. Click here immediately to secure your wallet: http://fake-binance-security.com',
+                    legitimate: false,
+                    explanation: translations[currentLanguage].phishingExplanation || 'This is a phishing attempt. Legitimate services never ask you to click links in emails to secure your account.'
+                },
+                {
+                    type: 'sms',
+                    title: translations[currentLanguage].impersonationScams || 'Impersonation Scams',
+                    content: translations[currentLanguage].impersonationExample || 'Your Coinbase account has been limited. Call now to verify your identity: 1-800-FAKE-NUMBER',
+                    legitimate: false,
+                    explanation: translations[currentLanguage].impersonationExplanation || 'Coinbase will never contact you via SMS or phone call to verify your identity. This is a impersonation scam.'
+                },
+                {
+                    type: 'social',
+                    title: translations[currentLanguage].ponziSchemes || 'Ponzi Schemes',
+                    content: translations[currentLanguage].ponziExample || 'Send 0.1 BTC to this address and receive 0.2 BTC back within 24 hours! Limited time offer!',
+                    legitimate: false,
+                    explanation: translations[currentLanguage].ponziExplanation || 'This is a classic doubling scam. No one can guarantee such returns, and this is always a scam.'
+                },
+                {
+                    type: 'email',
+                    title: translations[currentLanguage].legitimateEmail || 'Monthly Security Report',
+                    content: translations[currentLanguage].legitimateExample || 'Here is your monthly security summary from Binance. You can view it in your account under Security Settings.',
+                    legitimate: true,
+                    explanation: translations[currentLanguage].legitimateExplanation || 'Legitimate services may send security summaries, but they will never ask for immediate action or contain links to login.'
+                }
+            ];
+            
+            // Initialize quiz questions with translations
+            educationState.quizQuestions = [
+                {
+                    question: translations[currentLanguage].quizQuestion1 || "What is the main advantage of a hardware wallet?",
+                    options: [
+                        translations[currentLanguage].quizOption1a || "It's always connected to the internet for quick access",
+                        translations[currentLanguage].quizOption1b || "It stores private keys offline, making them more secure",
+                        translations[currentLanguage].quizOption1c || "It allows unlimited free transactions",
+                        translations[currentLanguage].quizOption1d || "It automatically generates profit"
+                    ],
+                    correct: 1,
+                    explanation: translations[currentLanguage].quizExplanation1 || "Hardware wallets store private keys offline, protecting them from online threats while still allowing transactions when connected."
+                },
+                {
+                    question: translations[currentLanguage].quizQuestion2 || "Which of these is a red flag for a cryptocurrency scam?",
+                    options: [
+                        translations[currentLanguage].quizOption2a || "Clear documentation of the project team",
+                        translations[currentLanguage].quizOption2b || "Open source code",
+                        translations[currentLanguage].quizOption2c || "Guaranteed high returns with no risk",
+                        translations[currentLanguage].quizOption2d || "Regular security audits"
+                    ],
+                    correct: 2,
+                    explanation: translations[currentLanguage].quizExplanation2 || "Guaranteed high returns with no risk is a classic sign of investment scams. All investments carry some risk."
+                }
+            ];
+        }
+
+        function updateEducationContent() {
+            initializeEducationContent();
+            
+            // If education panel is open, refresh the content
+            if (document.querySelector('.education-panel').style.display === 'block') {
+                switchEducationTab(educationState.currentTab);
+            }
+        }
+
+        function toggleEducation() {
+            const educationPanel = document.querySelector('.education-panel');
+            const educationButton = document.querySelector('.btn-education');
+            
+            if (educationPanel.style.display === 'none' || educationPanel.style.display === '') {
+                educationPanel.style.display = 'block';
+                educationButton.textContent = translations[currentLanguage].backToGame || 'Back to Game';
+                // Hide other panels
+                document.querySelector('.setup-panel').style.display = 'none';
+                document.querySelector('.game-container').style.display = 'none';
+                document.querySelector('.theory-panel').style.display = 'none';
+                document.querySelector('.achievements-panel').style.display = 'none';
+            } else {
+                educationPanel.style.display = 'none';
+                educationButton.textContent = translations[currentLanguage].cryptoEducation;
+            }
+        }
+
+        function switchEducationTab(tabName) {
+            // Update active tabs
+            document.querySelectorAll('.education-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.education-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            educationState.currentTab = tabName;
+            
+            // Initialize tab content when switching
+            if (tabName === 'scams') {
+                initializeScamTests();
+            } else if (tabName === 'quiz') {
+                initializeQuiz();
+            }
+        }
+
+        function initializeScamTests() {
+            const container = document.getElementById('simulation-container');
+            const progressContainer = document.getElementById('scam-progress');
+            
+            // Clear containers
+            container.innerHTML = '';
+            progressContainer.innerHTML = '';
+            
+            // Create progress indicator
+            for (let i = 0; i < educationState.scamTests.length; i++) {
+                const step = document.createElement('div');
+                step.className = 'progress-step';
+                if (i === 0) step.classList.add('active');
+                step.textContent = i + 1;
+                progressContainer.appendChild(step);
+            }
+            
+            // Show first test
+            showScamTest(0);
+        }
+
+        function showScamTest(index) {
+            const container = document.getElementById('simulation-container');
+            const test = educationState.scamTests[index];
+            
+            let messageClass = 'message-email';
+            if (test.type === 'sms') messageClass = 'message-sms';
+            if (test.type === 'social') messageClass = 'message-social';
+            
+            container.innerHTML = `
+                <div class="simulation-message ${messageClass}">
+                    <h4>${test.title}</h4>
+                    <p>${test.content}</p>
+                </div>
+                <div class="simulation-actions">
+                    <button class="btn-simulation btn-trust" onclick="checkScamAnswer(true, ${index})">${translations[currentLanguage].trust || 'Trust'}</button>
+                    <button class="btn-simulation btn-distrust" onclick="checkScamAnswer(false, ${index})">${translations[currentLanguage].distrust || 'Distrust'}</button>
+                    <button class="btn-simulation btn-ignore" onclick="checkScamAnswer('ignore', ${index})">${translations[currentLanguage].ignore || 'Ignore'}</button>
+                </div>
+                <div id="scam-feedback-${index}" class="simulation-feedback"></div>
+            `;
+            
+            // Update progress indicator
+            document.querySelectorAll('#scam-progress .progress-step').forEach((step, i) => {
+                step.classList.remove('active');
+                if (i === index) step.classList.add('active');
+            });
+        }
+
+        function checkScamAnswer(userAnswer, testIndex) {
+            const test = educationState.scamTests[testIndex];
+            const feedback = document.getElementById(`scam-feedback-${testIndex}`);
+            
+            let isCorrect = false;
+            let correctAnswer;
+            
+            if (test.legitimate) {
+                correctAnswer = 'trust';
+                isCorrect = userAnswer === true;
+            } else {
+                correctAnswer = 'distrust';
+                isCorrect = userAnswer === false;
+            }
+            
+            feedback.innerHTML = `
+                <div class="${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}">
+                    <strong>${isCorrect ? (translations[currentLanguage].correct || 'Correct!') : (translations[currentLanguage].incorrect || 'Incorrect!')}</strong><br>
+                    ${test.explanation}
+                </div>
+            `;
+            feedback.style.display = 'block';
+            
+            // Update progress indicator
+            document.querySelectorAll('#scam-progress .progress-step')[testIndex].classList.add(isCorrect ? 'completed' : 'incorrect');
+            
+            // Check if all scam tests are completed correctly
+            if (isCorrect && testIndex === educationState.scamTests.length - 1) {
+                const allCorrect = document.querySelectorAll('#scam-progress .progress-step.completed').length === educationState.scamTests.length;
+                if (allCorrect) {
+                    unlockAchievement('scam_buster');
+                }
+            }
+            
+            // Show next test after 3 seconds
+            if (testIndex < educationState.scamTests.length - 1) {
+                setTimeout(() => {
+                    showScamTest(testIndex + 1);
+                }, 3000);
+            }
+        }
+
+        function initializeQuiz() {
+            const container = document.getElementById('quiz-container');
+            const progressContainer = document.getElementById('quiz-progress');
+            
+            // Clear containers
+            container.innerHTML = '';
+            progressContainer.innerHTML = '';
+            
+            // Create progress indicator
+            for (let i = 0; i < educationState.quizQuestions.length; i++) {
+                const step = document.createElement('div');
+                step.className = 'progress-step';
+                if (i === 0) step.classList.add('active');
+                step.textContent = i + 1;
+                progressContainer.appendChild(step);
+            }
+            
+            // Reset counter
+            educationState.quizScore = 0;
+            educationState.currentQuizQuestion = 0;
+            
+            // Show first question
+            showQuizQuestion(0);
+        }
+
+        function showQuizQuestion(index) {
+            const container = document.getElementById('quiz-container');
+            const question = educationState.quizQuestions[index];
+            
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-question">${question.question}</div>
+                    <div class="quiz-options">
+                        ${question.options.map((option, i) => `
+                            <div class="quiz-option" onclick="selectQuizOption(${i}, ${index})">${option}</div>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback-${index}" class="simulation-feedback"></div>
+                </div>
+            `;
+            
+            // Update progress indicator
+            document.querySelectorAll('#quiz-progress .progress-step').forEach((step, i) => {
+                step.classList.remove('active');
+                if (i === index) step.classList.add('active');
+            });
+        }
+
+        function selectQuizOption(selectedIndex, questionIndex) {
+            const question = educationState.quizQuestions[questionIndex];
+            const feedback = document.getElementById(`quiz-feedback-${questionIndex}`);
+            const options = document.querySelectorAll('.quiz-option');
+            
+            // Mark selected option
+            options.forEach((option, i) => {
+                option.classList.remove('selected');
+                if (i === selectedIndex) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Check answer
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) {
+                educationState.quizScore++;
+            }
+            
+            // Show feedback
+            feedback.innerHTML = `
+                <div class="${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}">
+                    <strong>${isCorrect ? (translations[currentLanguage].correct || 'Correct!') : (translations[currentLanguage].incorrect || 'Incorrect!')}</strong><br>
+                    ${question.explanation}
+                </div>
+            `;
+            feedback.style.display = 'block';
+            
+            // Update progress indicator
+            document.querySelectorAll('#quiz-progress .progress-step')[questionIndex].classList.add(isCorrect ? 'completed' : 'incorrect');
+            
+            // Show next question after 3 seconds or complete the test
+            if (questionIndex < educationState.quizQuestions.length - 1) {
+                setTimeout(() => {
+                    showQuizQuestion(questionIndex + 1);
+                }, 3000);
+            } else {
+                setTimeout(showQuizResults, 3000);
+            }
+        }
+
+        function showQuizResults() {
+            const container = document.getElementById('quiz-container');
+            const score = educationState.quizScore;
+            const total = educationState.quizQuestions.length;
+            const percentage = (score / total) * 100;
+            const trans = translations[currentLanguage];
+            
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <h3>${trans.testComplete || 'Test Complete'}!</h3>
+                    <p>${trans.yourScore || 'Your score'}: ${score} ${trans.outOf || 'out of'} ${total} (${percentage.toFixed(0)}%)</p>
+                    <p>${percentage >= 80 ? (trans.excellentScore || 'Excellent! You have a strong understanding of crypto safety.') : 
+                       percentage >= 60 ? (trans.goodScore || 'Good job! You have a basic understanding but could learn more.') : 
+                       (trans.poorScore || 'Consider reviewing the educational materials to improve your knowledge.')}</p>
+                    <button onclick="showCertificate()">${trans.viewCertificate || 'View Certificate'}</button>
+                    <button onclick="initializeQuiz()">${trans.retryTest || 'Retry Test'}</button>
+                </div>
+            `;
+            
+            // Unlock achievements
+            if (percentage === 100) {
+                unlockAchievement('crypto_expert');
+            }
+            
+            unlockAchievement('quick_learner');
+        }
+
+        function showCertificate() {
+            const certificateSection = document.getElementById('certificate-section');
+            const certificateName = document.getElementById('certificate-name');
+            const certificateDate = document.getElementById('certificate-date');
+            const certificateScore = document.getElementById('certificate-score');
+            const trans = translations[currentLanguage];
+            
+            // Request user name
+            const userName = prompt(trans.enterName || "Enter your name for the certificate:") || trans.cryptoStudent || "Crypto Student";
+            
+            // Set data
+            certificateName.textContent = userName;
+            certificateDate.textContent = new Date().toLocaleDateString();
+            certificateScore.textContent = `${educationState.quizScore}/${educationState.quizQuestions.length}`;
+            
+            // Show certificate
+            certificateSection.style.display = 'block';
+            
+            // Scroll to certificate
+            certificateSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
